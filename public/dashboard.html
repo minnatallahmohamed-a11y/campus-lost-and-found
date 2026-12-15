@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Campus Lost & Found</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5fa;
+            color: #253b70;
+        }
+
+        header {
+            background: #253b70;
+            color: white;
+            padding: 22px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        header button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: white;
+            color: #253b70;
+            font-weight: bold;
+        }
+
+        .welcome {
+            padding: 45px 50px 25px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .container {
+            padding: 20px 50px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #253b70;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .welcome, .container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Campus Lost & Found</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <section class="welcome">
+        <h1>Welcome to Campus Lost & Found!</h1>
+        <p>Find what you've lost or help someone find their belongings.</p>
+    </section>
+
+    <section class="container">
+
+        <div class="card">
+            <h3>Report Lost Item</h3>
+            <p>Report an item you lost on campus.</p>
+            <a href="report-lost.html">Report Now</a>
+        </div>
+
+        <div class="card">
+            <h3>Report Found Item</h3>
+            <p>Help someone recover their lost belongings.</p>
+            <a href="report-found.html">Report Now</a>
+        </div>
+
+        <div class="card">
+            <h3>Browse Items</h3>
+            <p>Explore lost and found items reported by students.</p>
+            <a href="browse-items.html">Browse Now</a>
+        </div>
+
+        <div class="card">
+            <h3>My Reports</h3>
+            <p>View and manage your reported items.</p>
+            <a href="#">View Reports</a>
+        </div>
+
+        <div class="card">
+            <h3>My Claims</h3>
+            <p>Track your requests to recover lost belongings.</p>
+            <a href="#">View Claims</a>
+        </div>
+
+    </section>
+
+    <script>
+        async function logout() {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST"
+            });
+
+            if (response.ok) {
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

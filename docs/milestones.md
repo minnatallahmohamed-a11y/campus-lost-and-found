@@ -1,0 +1,3 @@
+# Milestone reports
+## M0 • Scope and baseline
+Inspected the supplied ZIP against the proposal. Preserved the original ZIP and the separate Desktop copy. Login rendered at port 3001. Five handler checks passed, as recorded in evidence/quality/baseline.txt. Two existing reports were counted without exporting data. Removed the embedded session key before the first local commit. Excluded live data and dependencies. This archive contained no Git metadata. The configured origin is from the proposal. Remote history and permissions remain unverified because DNS failed. Reconcile histories before pushing.

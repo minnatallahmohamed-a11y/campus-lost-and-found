@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Items | Campus Lost & Found</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5fa;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #253b70;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .item-card h3 {
+            color: #253b70;
+            margin-bottom: 12px;
+        }
+
+        .item-card p {
+            margin-bottom: 9px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .item-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lost {
+            background: #ffe1e1;
+            color: #c0392b;
+        }
+
+        .found {
+            background: #dff5e5;
+            color: #218838;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #253b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            color: #777;
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Browse Items</h1>
+
+        <p class="subtitle">
+            Explore all lost and found items reported on campus.
+        </p>
+
+        <div id="message">Loading items...</div>
+
+        <div class="items-container" id="itemsContainer"></div>
+
+        <a href="dashboard.html" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <script>
+        async function loadItems() {
+
+            const itemsContainer = document.getElementById("itemsContainer");
+            const message = document.getElementById("message");
+
+            try {
+                const response = await fetch("/api/items");
+                const items = await response.json();
+
+                message.textContent = "";
+
+                if (items.length === 0) {
+                    message.textContent = "No items have been reported yet.";
+                    return;
+                }
+
+                items.forEach(item => {
+
+                    const card = document.createElement("div");
+                    card.className = "item-card";
+
+                    const typeClass = item.item_type === "lost" ? "lost" : "found";
+                    const typeText = item.item_type === "lost" ? "LOST ITEM" : "FOUND ITEM";
+
+                    card.innerHTML = `
+                        <span class="item-type ${typeClass}">
+                            ${typeText}
+                        </span>
+
+                        <h3>${item.item_name}</h3>
+
+                        <p><strong>Description:</strong> ${item.description}</p>
+
+                        <p><strong>Category:</strong> ${item.category}</p>
+
+                        <p><strong>Location:</strong> ${item.location}</p>
+
+                        <p><strong>Date:</strong> ${item.item_date}</p>
+
+                        <p><strong>Reported by:</strong> ${item.reporter_name}</p>
+                    `;
+
+                    itemsContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                message.textContent = "Failed to load items. Please try again.";
+            }
+        }
+
+        loadItems();
+    </script>
+
+</body>
+</html>

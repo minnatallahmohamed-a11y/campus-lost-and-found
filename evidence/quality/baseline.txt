@@ -1,0 +1,15 @@
+Campus Lost and Found Hub | 15 December 2026 | Original ZIP baseline
+Working copy extracted from Campus-Lost-and-Found (1).zip
+13 source and configuration files matched ZIP SHA-256 values. Live database excluded from hash verification due to file lock.
+Node 26.15.0 npm 11.21.3. Git 2.56.0.windows.4 available in development runtime.
+npm ci failed ENOTFOUND. Restored node_modules from archive. No missing or mismatched package versions in lockfile comparison.
+Node syntax checks passed for five server-side files and scripts in six pages.
+SQLite read-only PRAGMA quick_check returned ok. SELECT count(*) FROM items returned 2.
+In-process HTTP simulation using Express and a mock socket, no network or browser:
+GET / 200
+GET /login.html 200
+GET /api/items 200 JSON array length 2
+GET /dashboard.html signed out 401
+GET /api/items/my-items signed out 401
+Server logged startup and SQLite connection. Browser /login.html timed out on localhost and 127.0.0.1. No browser success inferred from server logs.
+No account or report writes tested. Restart persistence and ownership checks outstanding.
