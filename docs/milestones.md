@@ -13,3 +13,6 @@ Added /api/reports while preserving /api/items. Existing databases gain a resolu
 
 ## M4 • Regression and evidence
 Chrome 1366 and 360 and Edge 360 passed. Checked labels, width, keyboard access, safe text and all three journeys. Captured test-only screenshots and HTTP logs. A direct comparison confirmed original user and report values survived migration. Documented the broken link and inconclusive port diagnosis.
+
+## M5 • Local release v1.0.0
+The Windows terminal installed the lockfile in a separate clean directory (129 packages), and the same API test passed there. The updated login opened on port 3001 with npm.cmd start. The Word report uses the professor's original eight headings. The repository version omits IDs and emails. The private copy retains the team details. Presentation.html works offline with arrow keys and Presentation.pdf contains the same eight slides. The demonstration and defense prompts are in demo.md. This is a local release. GitHub publication, student review of the contribution statement and the individual defense are separate steps.
