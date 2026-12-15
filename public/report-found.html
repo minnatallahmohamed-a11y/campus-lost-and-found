@@ -59,47 +59,7 @@
         </a>
 
     </main>
-<script>
-        document.getElementById("foundItemForm")
-            .addEventListener("submit", async function(e) {
-
-            e.preventDefault();
-
-            const itemData = {
-                item_name: document.getElementById("item_name").value,
-                description: document.getElementById("description").value,
-                category: document.getElementById("category").value,
-                location: document.getElementById("location").value,
-                item_date: document.getElementById("item_date").value,
-                item_type: "found"
-            };
-
-            const message = document.getElementById("message");
-
-            try {
-                const response = await fetch("/api/items", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(itemData)
-                });
-
-                const data = await response.json();
-
-                message.textContent = data.message;
-                message.style.color = response.ok ? "green" : "red";
-
-                if (response.ok) {
-                    document.getElementById("foundItemForm").reset();
-                }
-
-            } catch (error) {
-                message.textContent = "Server connection failed.";
-                message.style.color = "red";
-            }
-        });
-    </script>
+<script type="module" src="js/report.js"></script>
 
 </body>
 </html>

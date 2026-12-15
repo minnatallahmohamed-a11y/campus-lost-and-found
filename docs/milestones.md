@@ -4,3 +4,6 @@ Inspected the supplied ZIP against the proposal. Preserved the original ZIP and 
 
 ## M1 • Accessible page structure
 Kept the existing navy cards and forms. Added shared CSS, focus styles, live feedback and explicit label associations. Replaced the dead reports link and removed the out-of-scope claims placeholder. Browser measurements follow in M4.
+
+## M2 • Client interactions
+Separated scripts from pages. Search submits explicit state, ignores stale responses and renders cards with textContent. Added accessible details dialog and edit, resolve and confirmed deletion actions. Reused the two original submission forms. These controls depend on M3 endpoints.

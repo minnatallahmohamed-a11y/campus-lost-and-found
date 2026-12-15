@@ -14,7 +14,7 @@
 
     <header>
         <h2>Campus Lost & Found</h2>
-        <button onclick="logout()">Logout</button>
+        <button>Logout</button>
     </header>
 
     <main><section class="welcome">
@@ -52,17 +52,7 @@
 
     </section>
 
-    </main><script>
-        async function logout() {
-            const response = await fetch("/api/auth/logout", {
-                method: "POST"
-            });
-
-            if (response.ok) {
-                window.location.href = "login.html";
-            }
-        }
-    </script>
+    </main><script type="module" src="js/dashboard.js"></script>
 
 </body>
 </html>
