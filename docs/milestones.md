@@ -10,3 +10,6 @@ Separated scripts from pages. Search submits explicit state, ignores stale respo
 
 ## M3 • API and SQLite
 Added /api/reports while preserving /api/items. Existing databases gain a resolution timestamp column. Introduced server validation, session regeneration, origin checks and guarded changes. A full npm test run logged 39 expected HTTP results and verified stored values, restart persistence and access denials on disposable records. UI integration is checked in M4.
+
+## M4 • Regression and evidence
+Chrome 1366 and 360 and Edge 360 passed. Checked labels, width, keyboard access, safe text and all three journeys. Captured test-only screenshots and HTTP logs. A direct comparison confirmed original user and report values survived migration. Documented the broken link and inconclusive port diagnosis.

@@ -1,0 +1,80 @@
+chrome 1366 login layout and labels OK
+chrome 1366 registration layout and labels OK
+chrome POST /api/auth/register 201
+chrome 1366 dashboard layout and labels OK
+chrome 1366 lost layout and labels OK
+chrome POST /api/reports 201
+chrome GET /api/auth/me 200
+chrome GET /api/reports 200
+chrome GET /api/reports/1 200
+chrome 1366 detail layout and labels OK
+chrome 1366 found layout and labels OK
+chrome POST /api/reports 201
+chrome GET /api/auth/me 200
+chrome GET /api/reports 200
+chrome GET /api/reports/2 200
+chrome 1366 detail layout and labels OK
+chrome GET /api/reports 200
+chrome GET /api/reports 200
+chrome 1366 results layout and labels OK
+chrome GET /api/reports 200
+chrome GET /api/reports/1 200
+chrome GET /api/reports/1 200
+chrome PATCH /api/reports/1 200
+chrome GET /api/auth/me 200
+chrome GET /api/reports 200
+chrome GET /api/reports/1 200
+chrome GET /api/auth/me 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/1 200
+chrome PATCH /api/reports/1 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/1 200
+chrome 1366 resolved layout and labels OK
+chrome DELETE /api/reports/1 204
+chrome GET /api/reports/my-items 200
+chrome POST /api/auth/logout 200
+chrome POST /api/auth/login 200
+PASS chrome 158.0.8127.90 1366 J1-J3, Tab, Escape, literal text, logout and login
+chrome 360 login layout and labels OK
+chrome 360 registration layout and labels OK
+chrome POST /api/auth/register 201
+chrome 360 dashboard layout and labels OK
+chrome 360 lost layout and labels OK
+chrome POST /api/reports 201
+chrome GET /api/auth/me 200
+chrome GET /api/reports 200
+chrome GET /api/reports/1 200
+chrome 360 detail layout and labels OK
+chrome 360 found layout and labels OK
+chrome POST /api/reports 201
+chrome GET /api/auth/me 200
+chrome GET /api/reports 200
+chrome GET /api/reports/2 200
+chrome 360 detail layout and labels OK
+chrome GET /api/reports 200
+chrome GET /api/reports 200
+chrome 360 results layout and labels OK
+chrome GET /api/reports 200
+chrome GET /api/reports/1 200
+chrome GET /api/reports/1 200
+chrome PATCH /api/reports/1 200
+chrome GET /api/auth/me 200
+chrome GET /api/reports 200
+chrome GET /api/reports/1 200
+chrome GET /api/auth/me 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/1 200
+chrome PATCH /api/reports/1 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/my-items 200
+chrome GET /api/reports/1 200
+chrome 360 resolved layout and labels OK
+chrome DELETE /api/reports/1 204
+chrome GET /api/reports/my-items 200
+chrome POST /api/auth/logout 200
+chrome POST /api/auth/login 200
+PASS chrome 158.0.8127.90 360 J1-J3, Tab, Escape, literal text, logout and login
