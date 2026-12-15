@@ -9,9 +9,9 @@ const router = express.Router();
 router.post("/register", async (req, res) => {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (typeof name!=='string'||name.trim().length<2||name.length>80||!validEmail(email)||!validPassword(password)) {
         return res.status(400).json({
-            message: "Please fill in all fields."
+            message: "Enter a name (2–80 characters), valid email and password (8–72 bytes)."
         });
     }
 
@@ -41,11 +41,12 @@ router.post("/register", async (req, res) => {
                     });
                 }
 
-                req.session.userId = this.lastID;
+                return signIn(req,res,this.lastID,()=>{
 
                 res.status(201).json({
                     message: "Account created successfully!",
                     userId: this.lastID
+                });
                 });
             }
         );
@@ -60,7 +61,7 @@ router.post("/register", async (req, res) => {
 router.post("/login", (req, res) => {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (!validEmail(email) || !validPassword(password)) {
         return res.status(400).json({
             message: "Please enter your email and password."
         });
@@ -93,7 +94,7 @@ router.post("/login", (req, res) => {
                 });
             }
 
-            req.session.userId = user.id;
+            return signIn(req,res,user.id,()=>{
 
             res.json({
                 message: "Login successful!",
@@ -102,6 +103,7 @@ router.post("/login", (req, res) => {
                     name: user.name,
                     email: user.email
                 }
+            });
             });
         }
     );
@@ -122,4 +124,14 @@ router.post("/logout", (req, res) => {
     });
 });
 
+function validEmail(v){return typeof v==='string'&&v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}
+function validPassword(v){return typeof v==='string'&&v.trim().length>=8&&Buffer.byteLength(v)<=72}
+function signIn(req,res,id,done){
+ req.session.regenerate(err=>{
+  if(err)return res.status(500).json({message:'Session failed.'})
+  req.session.userId=id
+  done()
+ })
+}
+router.get('/me',(req,res)=>res.json({id:req.session.userId||null}))
 module.exports = router;

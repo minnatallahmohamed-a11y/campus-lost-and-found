@@ -7,3 +7,6 @@ Kept the existing navy cards and forms. Added shared CSS, focus styles, live fee
 
 ## M2 • Client interactions
 Separated scripts from pages. Search submits explicit state, ignores stale responses and renders cards with textContent. Added accessible details dialog and edit, resolve and confirmed deletion actions. Reused the two original submission forms. These controls depend on M3 endpoints.
+
+## M3 • API and SQLite
+Added /api/reports while preserving /api/items. Existing databases gain a resolution timestamp column. Introduced server validation, session regeneration, origin checks and guarded changes. A full npm test run logged 39 expected HTTP results and verified stored values, restart persistence and access denials on disposable records. UI integration is checked in M4.

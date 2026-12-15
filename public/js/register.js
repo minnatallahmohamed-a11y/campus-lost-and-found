@@ -19,7 +19,7 @@
 
                 const data = await response.json();
 
-                message.textContent = data.message;
+                message.textContent = data.message; if(response.ok)location.href="/dashboard.html";
                 message.style.color = response.ok ? "green" : "red";
 
             } catch (error) {

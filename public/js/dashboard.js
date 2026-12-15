@@ -1,7 +1,7 @@
 
         async function logout() {
             const response = await fetch("/api/auth/logout", {
-                method: "POST"
+                method: "POST", headers: {"Content-Type":"application/json"},body:"{}"
             });
 
             if (response.ok) {

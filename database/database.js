@@ -5,7 +5,7 @@ const path = require("path");
 
 // Create database
 const db = new sqlite3.Database(
-    path.join(__dirname, "campus.db"),
+    process.env.CAMPUS_DB || path.join(__dirname, "campus.db"),
     (err) => {
         if (err) {
             console.error("Database connection failed:", err.message);
@@ -15,6 +15,9 @@ const db = new sqlite3.Database(
     }
 );
 
+db.serialize()
+db.run('PRAGMA foreign_keys = ON')
+db.run('PRAGMA busy_timeout = 5000')
 // Create users table
 db.run(`
     CREATE TABLE IF NOT EXISTS users (
@@ -43,4 +46,12 @@ db.run(`
     )
 `);
 
+// Preserve reports in older copies of Monica's database.
+db.ready=new Promise((resolve,reject)=>{
+ db.all('PRAGMA table_info(items)',(err,columns)=>{
+  if(err)return reject(err)
+  if(columns.some(c=>c.name==='resolved_at'))return resolve()
+  db.run('ALTER TABLE items ADD COLUMN resolved_at TEXT',err=>err?reject(err):resolve())
+ })
+})
 module.exports = db;
