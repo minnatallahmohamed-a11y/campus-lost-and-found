@@ -1,0 +1,40 @@
+msedge 360 login layout and labels OK
+msedge 360 registration layout and labels OK
+msedge POST /api/auth/register 201
+msedge 360 dashboard layout and labels OK
+msedge 360 lost layout and labels OK
+msedge POST /api/reports 201
+msedge GET /api/auth/me 200
+msedge GET /api/reports 200
+msedge GET /api/reports/1 200
+msedge 360 detail layout and labels OK
+msedge 360 found layout and labels OK
+msedge POST /api/reports 201
+msedge GET /api/auth/me 200
+msedge GET /api/reports 200
+msedge GET /api/reports/2 200
+msedge 360 detail layout and labels OK
+msedge GET /api/reports 200
+msedge GET /api/reports 200
+msedge 360 results layout and labels OK
+msedge GET /api/reports 200
+msedge GET /api/reports/1 200
+msedge GET /api/reports/1 200
+msedge PATCH /api/reports/1 200
+msedge GET /api/auth/me 200
+msedge GET /api/reports 200
+msedge GET /api/reports/1 200
+msedge GET /api/auth/me 200
+msedge GET /api/reports/my-items 200
+msedge GET /api/reports/my-items 200
+msedge GET /api/reports/1 200
+msedge PATCH /api/reports/1 200
+msedge GET /api/reports/my-items 200
+msedge GET /api/reports/my-items 200
+msedge GET /api/reports/1 200
+msedge 360 resolved layout and labels OK
+msedge DELETE /api/reports/1 204
+msedge GET /api/reports/my-items 200
+msedge POST /api/auth/logout 200
+msedge POST /api/auth/login 200
+PASS msedge 159.0.4402.55 360 J1-J3, Tab, Escape, literal text, logout and login

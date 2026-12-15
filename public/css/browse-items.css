@@ -1,0 +1,88 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5fa;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #253b70;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #505e72;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px,100%), 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .item-card h3 {
+            color: #253b70;
+            margin-bottom: 12px;
+        }
+
+        .item-card p {
+            margin-bottom: 9px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .item-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lost {
+            background: #ffe1e1;
+            color: #c0392b;
+        }
+
+        .found {
+            background: #dff5e5;
+            color: #218838;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #253b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            color: #505e72;
+            margin: 25px 0;
+        }
+    

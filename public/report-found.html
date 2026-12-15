@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item | Campus Lost & Found</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/report-found.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Report Found Item</h1>
+
+        <p class="subtitle">
+            Tell us about the item you found on campus.
+        </p>
+
+        <form id="foundItemForm">
+
+            <label for="item_name">Item Name</label>
+            <input type="text" id="item_name"
+                placeholder="Example: Blue Water Bottle" required>
+
+            <label for="description">Description</label>
+            <textarea id="description"
+                placeholder="Describe the item you found..."
+                required></textarea>
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Personal Items">Personal Items</option>
+                <option value="Books">Books</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="location">Found Location</label>
+            <input type="text" id="location"
+                placeholder="Example: Faculty of Engineering" required>
+
+            <label for="item_date">Date Found</label>
+            <input type="date" id="item_date" required>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <a href="dashboard.html" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </main>
+<script type="module" src="js/report.js"></script>
+
+</body>
+</html>

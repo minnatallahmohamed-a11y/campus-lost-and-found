@@ -1,0 +1,54 @@
+
+> campus-lost-and-found@1.0.0 test
+> node --test tests/api.test.js
+
+1 POST auth/register 201
+2 POST auth/register 201
+3 POST auth/register 201
+4 POST auth/register 409
+5 POST auth/login 401
+6 POST reports 401
+7 POST reports 400
+8 POST reports 400
+9 POST reports 400
+10 POST reports 400
+11 POST reports 400
+12 POST reports 400
+13 POST reports 400
+14 POST reports 400
+15 POST reports 403
+16 POST reports 201
+17 POST reports 201
+18 GET reports/my-items 200
+19 GET reports?q=wallet&type=lost&location=lib&category=Other&status=open 200
+20 GET reports?q=absent 200
+21 GET reports?status=bad 400
+22 GET reports/my-items 401
+23 PATCH reports/1 401
+24 DELETE reports/1 401
+25 PATCH reports/1 403
+26 DELETE reports/1 403
+27 PATCH reports/1 400
+28 PATCH reports/1 200
+29 GET reports/1 200
+Restart persisted owner edit. Rejected changes left row intact.
+30 POST auth/login 200
+31 PATCH reports/1 200
+32 PATCH reports/1 409
+33 GET items?status=open 200
+34 POST auth/login 200
+35 PATCH reports/2 200
+36 DELETE reports/1 204
+37 GET reports/1 404
+38 POST auth/logout 200
+39 GET reports/my-items 401
+Resolution timestamp, deletion and logout verified.
+ظ£¤ Three journeys with a real server and disposable database (1146.9282ms)
+ظ╣ tests 1
+ظ╣ suites 0
+ظ╣ pass 1
+ظ╣ fail 0
+ظ╣ cancelled 0
+ظ╣ skipped 0
+ظ╣ todo 0
+ظ╣ duration_ms 1229.0563

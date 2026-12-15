@@ -147,3 +147,14 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+node_modules/
+*.db*
+*.sqlite*
+.env*
+*.log
+.vscode/
+*.zip
+*.pem
+*.key
+
