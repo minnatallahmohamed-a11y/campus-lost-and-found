@@ -6,96 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Report Found Item | Campus Lost & Found</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f3f5fa;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 550px;
-            margin: auto;
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-        }
-
-        h1 {
-            color: #253b70;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #777;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 7px;
-            font-size: 15px;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #253b70;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #192b55;
-        }
-
-        #message {
-            text-align: center;
-            margin-top: 15px;
-        }
-
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #253b70;
-            text-decoration: none;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/report-found.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <main class="container">
 
         <h1>Report Found Item</h1>
 
@@ -105,16 +22,16 @@
 
         <form id="foundItemForm">
 
-            <label>Item Name</label>
+            <label for="item_name">Item Name</label>
             <input type="text" id="item_name"
                 placeholder="Example: Blue Water Bottle" required>
 
-            <label>Description</label>
+            <label for="description">Description</label>
             <textarea id="description"
                 placeholder="Describe the item you found..."
                 required></textarea>
 
-            <label>Category</label>
+            <label for="category">Category</label>
             <select id="category" required>
                 <option value="">Select Category</option>
                 <option value="Electronics">Electronics</option>
@@ -124,26 +41,25 @@
                 <option value="Other">Other</option>
             </select>
 
-            <label>Found Location</label>
+            <label for="location">Found Location</label>
             <input type="text" id="location"
                 placeholder="Example: Faculty of Engineering" required>
 
-            <label>Date Found</label>
+            <label for="item_date">Date Found</label>
             <input type="date" id="item_date" required>
 
             <button type="submit">Submit Report</button>
 
         </form>
 
-        <p id="message"></p>
+        <p id="message" role="status"></p>
 
         <a href="dashboard.html" class="back-link">
             Back to Dashboard
         </a>
 
-    </div>
-
-    <script>
+    </main>
+<script>
         document.getElementById("foundItemForm")
             .addEventListener("submit", async function(e) {
 

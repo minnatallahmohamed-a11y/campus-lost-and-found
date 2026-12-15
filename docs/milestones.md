@@ -1,3 +1,6 @@
 # Milestone reports
 ## M0 • Scope and baseline
 Inspected the supplied ZIP against the proposal. Preserved the original ZIP and the separate Desktop copy. Login rendered at port 3001. Five handler checks passed, as recorded in evidence/quality/baseline.txt. Two existing reports were counted without exporting data. Removed the embedded session key before the first local commit. Excluded live data and dependencies. This archive contained no Git metadata. The configured origin is from the proposal. Remote history and permissions remain unverified because DNS failed. Reconcile histories before pushing.
+
+## M1 • Accessible page structure
+Kept the existing navy cards and forms. Added shared CSS, focus styles, live feedback and explicit label associations. Replaced the dead reports link and removed the out-of-scope claims placeholder. Browser measurements follow in M4.
